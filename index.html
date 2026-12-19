@@ -1,0 +1,846 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>T Purna Chander Rao — 3D Portfolio · Data Engineer &amp; ECE Graduate</title>
+  <meta
+    name="description"
+    content="Interactive 3D portfolio of T Purna Chander Rao — 2026 B.Tech ECE Graduate, Database Migration Intern at Wissen Infotech, and former DRDL Research Intern."
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Full-viewport subtle 3D architectural ambient canvas -->
+  <canvas id="bgCanvas3D" class="bg-canvas-3d" aria-hidden="true"></canvas>
+
+  <!-- Navigation -->
+  <header class="site-header" id="top">
+    <div class="container nav-inner">
+      <a href="#top" class="brand" aria-label="T Purna Chander Rao home">
+        <span class="brand-mark">TP</span>
+        <span class="brand-text">T Purna Chander Rao</span>
+        <span class="brand-badge">3D</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="#about">About</a>
+        <a href="#experience">Experience</a>
+        <a href="#projects">Projects</a>
+        <a href="#skills">Skills</a>
+        <a href="#credentials">Credentials</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button
+          class="icon-btn"
+          id="themeToggle"
+          type="button"
+          aria-label="Toggle color theme"
+          title="Toggle light/dark mode"
+        >
+          <svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+        <a href="#contact" class="btn btn-primary btn-sm nav-cta">Contact</a>
+        <button
+          class="icon-btn menu-btn"
+          id="menuToggle"
+          type="button"
+          aria-label="Toggle navigation menu"
+          aria-expanded="false"
+        >
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <path d="M4 7h16M4 12h16M4 17h16"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-nav" id="mobileNav" hidden>
+      <a href="#about">About</a>
+      <a href="#experience">Experience</a>
+      <a href="#projects">Projects</a>
+      <a href="#skills">Skills</a>
+      <a href="#credentials">Credentials</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- 3D Editorial Hero -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy reveal">
+          <div class="status-pill">
+            <span class="pulse-dot" aria-hidden="true"></span>
+            <span>Open to work &middot; Hyderabad, India &middot; Interactive 3D Edition</span>
+          </div>
+
+          <h1 class="hero-title">
+            Engineering reliable <span class="serif-accent">data pipelines</span> &amp; intelligent hardware systems.
+          </h1>
+
+          <p class="hero-lead">
+            I&rsquo;m <strong>T Purna Chander Rao</strong>, a 2026 B.Tech Electronics &amp; Communication Engineering graduate building bidirectional <strong>Oracle&nbsp;&harr;&nbsp;PostgreSQL</strong> migration tools at <strong>Wissen Infotech</strong>, 4G/5G antenna simulations at <strong>DRDL</strong>, and dual-layer mmWave&nbsp;+&nbsp;YOLO systems.
+          </p>
+
+          <div class="hero-cta-row">
+            <a href="#projects" class="btn btn-primary">Explore 3D Projects</a>
+            <a href="#contact" class="btn btn-secondary">Get in Touch</a>
+            <button type="button" class="btn btn-ghost" data-copy="tpurnachander07@gmail.com">
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+              </svg>
+              Copy Email
+            </button>
+          </div>
+
+          <div class="hero-tags" aria-label="Core focus areas">
+            <span>Python</span>
+            <span>SQL</span>
+            <span>Oracle &harr; PostgreSQL</span>
+            <span>Azure SQL &amp; Copilot Studio</span>
+            <span>MATLAB &amp; 4G/5G</span>
+            <span>mmWave &amp; YOLO</span>
+          </div>
+        </div>
+
+        <!-- Interactive 3D Sculpture Stage -->
+        <div class="hero-stage-wrap reveal">
+          <div class="stage-frame tilt-subtle" id="heroStageFrame">
+            <div class="stage-top-bar">
+              <span class="stage-kicker">
+                <span class="stage-dot" aria-hidden="true"></span>
+                <span id="stageCaption">Interactive 3D Rig &middot; Drag to Orbit</span>
+              </span>
+              <button type="button" class="stage-reset-btn" id="resetOrbitBtn" title="Reset 3D camera angle">
+                Reset View
+              </button>
+            </div>
+
+            <div class="canvas-container">
+              <canvas
+                id="heroCanvas3D"
+                class="hero-canvas-3d"
+                aria-label="Interactive 3D sculpture visualizing bidirectional database migration between Oracle and PostgreSQL, 4G/5G radar wave rings, and IoT sensor nodes"
+              ></canvas>
+
+              <!-- Floating depth labels -->
+              <div class="float-chip float-chip-oracle" aria-hidden="true">
+                <span class="chip-dot dot-amber"></span> Oracle DB
+              </div>
+              <div class="float-chip float-chip-pg" aria-hidden="true">
+                <span class="chip-dot dot-teal"></span> PostgreSQL
+              </div>
+              <div class="float-chip float-chip-rf" aria-hidden="true">
+                4G/5G &middot; mmWave
+              </div>
+            </div>
+
+            <div class="stage-controls" role="group" aria-label="Switch 3D visualization mode">
+              <button type="button" class="mode-btn is-active" data-scene-mode="pipeline">
+                DB Pipeline
+              </button>
+              <button type="button" class="mode-btn" data-scene-mode="radar">
+                Radar &amp; RF
+              </button>
+              <button type="button" class="mode-btn" data-scene-mode="iot">
+                IoT Lattice
+              </button>
+              <button type="button" class="mode-btn mode-flip" id="sceneFlipBtn" title="Reverse bidirectional data flow">
+                ⇄ Flip Flow
+              </button>
+            </div>
+          </div>
+          <p class="stage-hint">Drag anywhere inside the 3D frame to rotate &middot; Switch modes to morph the orbital sculpture</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Fact Strip -->
+    <section class="metrics-strip" aria-label="Profile highlights">
+      <div class="container metrics-grid">
+        <div class="metric-item reveal">
+          <div class="metric-value">2026</div>
+          <div class="metric-label">B.Tech Graduate &middot; ECE</div>
+        </div>
+        <div class="metric-item reveal">
+          <div class="metric-value">7.09<span class="metric-unit">/10</span></div>
+          <div class="metric-label">Cumulative GPA &middot; Anurag Univ.</div>
+        </div>
+        <div class="metric-item reveal">
+          <div class="metric-value">02</div>
+          <div class="metric-label">Industry &amp; Defence Internships</div>
+        </div>
+        <div class="metric-item reveal">
+          <div class="metric-value">03</div>
+          <div class="metric-label">Technical Certifications</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About -->
+    <section class="section" id="about">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">01 &middot; Profile</span>
+          <h2>Bridging <span class="serif-accent">software data systems</span> and dimensional engineering.</h2>
+        </div>
+
+        <div class="about-grid">
+          <div class="about-narrative reveal">
+            <p>
+              As an Electronics and Communication Engineering graduate from Anurag University, I bring a grounded systems mindset to software development and data engineering. My work spans from low-level embedded sensors and RF simulation in the laboratory to backend SQL translation pipelines in enterprise environments.
+            </p>
+            <p>
+              During my internship at <strong>Wissen Infotech</strong>, I engineered a bidirectional database migration tool supporting Oracle and PostgreSQL across tables, views, functions, and stored procedures, alongside natural-language data retrieval workflows using Azure SQL, Excel, and Microsoft Copilot Studio. Previously, at <strong>DRDL (Defence Research and Development Laboratory)</strong>, I designed and simulated 4G/5G antennas in MATLAB.
+            </p>
+            <p>
+              I am actively seeking entry-level opportunities in <strong>Software Development</strong> or <strong>Data Engineering</strong> where I can apply analytical thinking, Python/SQL craftsmanship, and disciplined validation to real-world systems.
+            </p>
+          </div>
+
+          <div class="pillar-grid reveal">
+            <article class="pillar-card tilt-card">
+              <div class="card-glare" aria-hidden="true"></div>
+              <div class="pillar-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <ellipse cx="12" cy="5" rx="9" ry="3"></ellipse>
+                  <path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"></path>
+                  <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"></path>
+                </svg>
+              </div>
+              <h3>Database Migration</h3>
+              <p>Bidirectional Oracle &harr; PostgreSQL conversion covering schema objects, SQL syntax, and procedures.</p>
+            </article>
+
+            <article class="pillar-card tilt-card">
+              <div class="card-glare" aria-hidden="true"></div>
+              <div class="pillar-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline>
+                </svg>
+              </div>
+              <h3>ETL &amp; Validation</h3>
+              <p>Structured data verification, SQL data retrieval, and natural-language querying via Azure SQL &amp; Copilot Studio.</p>
+            </article>
+
+            <article class="pillar-card tilt-card">
+              <div class="card-glare" aria-hidden="true"></div>
+              <div class="pillar-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M4.9 19.1C1 15.2 1 8.8 4.9 4.9"></path>
+                  <path d="M7.8 16.2c-2.3-2.3-2.3-6.1 0-8.5"></path>
+                  <circle cx="12" cy="12" r="2"></circle>
+                  <path d="M16.2 7.8c2.3 2.3 2.3 6.1 0 8.5"></path>
+                  <path d="M19.1 4.9C23 8.8 23 15.1 19.1 19"></path>
+                </svg>
+              </div>
+              <h3>Radar &amp; RF Systems</h3>
+              <p>4G/5G antenna simulation in MATLAB and mmWave radar motion sensing paired with GSM alerting.</p>
+            </article>
+
+            <article class="pillar-card tilt-card">
+              <div class="card-glare" aria-hidden="true"></div>
+              <div class="pillar-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="4" y="4" width="16" height="16" rx="2"></rect>
+                  <rect x="9" y="9" width="6" height="6"></rect>
+                  <path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"></path>
+                </svg>
+              </div>
+              <h3>Embedded AI &amp; IoT</h3>
+              <p>ESP32 &amp; Arduino UNO firmware integrated with Ultralytics YOLO, OpenCV, DHT11, and sensor calibration.</p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Experience -->
+    <section class="section section-alt" id="experience">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">02 &middot; Experience</span>
+          <h2>Internships across <span class="serif-accent">enterprise data</span> &amp; defence research.</h2>
+        </div>
+
+        <div class="timeline">
+          <article class="timeline-card tilt-card reveal">
+            <div class="card-glare" aria-hidden="true"></div>
+            <div class="timeline-meta">
+              <span class="timeline-date">Feb 2026 &ndash; May 2026</span>
+              <span class="timeline-badge">4 Months &middot; On-site</span>
+              <span class="timeline-loc">Hyderabad, Telangana</span>
+            </div>
+            <div class="timeline-body">
+              <div class="timeline-header">
+                <div class="org-monogram org-teal" aria-hidden="true">WI</div>
+                <div>
+                  <h3>Database Migration and Data Retrieval Intern</h3>
+                  <p class="org-name">Wissen Infotech <span class="org-sub">&middot; Listed as Data Engineer Intern on LinkedIn</span></p>
+                </div>
+              </div>
+              <ul class="clean-list">
+                <li>
+                  Developed a <strong>backend database migration tool</strong> to migrate database objects between <strong>Oracle and PostgreSQL</strong> in both directions, performing SQL syntax conversion for <strong>tables, views, functions, and stored procedures</strong>.
+                </li>
+                <li>
+                  Worked on <strong>Natural Language Data Retrieval</strong> workflows integrating <strong>Azure SQL</strong>, <strong>Excel</strong>, and <strong>Microsoft Copilot Studio</strong> to streamline query access and reporting.
+                </li>
+                <li>
+                  Applied structured ETL concepts, data validation checks, and Python/SQL problem-solving to preserve fidelity across database migrations.
+                </li>
+              </ul>
+              <div class="chip-row">
+                <span>Python</span>
+                <span>SQL</span>
+                <span>Oracle</span>
+                <span>PostgreSQL</span>
+                <span>Azure SQL</span>
+                <span>Microsoft Copilot Studio</span>
+                <span>ETL &amp; Validation</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="timeline-card tilt-card reveal">
+            <div class="card-glare" aria-hidden="true"></div>
+            <div class="timeline-meta">
+              <span class="timeline-date">May 2025 &ndash; June 2025</span>
+              <span class="timeline-badge">2 Months &middot; Hybrid</span>
+              <span class="timeline-loc">Hyderabad, Telangana</span>
+            </div>
+            <div class="timeline-body">
+              <div class="timeline-header">
+                <div class="org-monogram org-amber" aria-hidden="true">DR</div>
+                <div>
+                  <h3>Research Intern</h3>
+                  <p class="org-name">DRDL &mdash; Defence Research and Development Laboratory</p>
+                </div>
+              </div>
+              <ul class="clean-list">
+                <li>
+                  Worked in the communication laboratory on <strong>4G and 5G wireless communication systems</strong> and antenna engineering.
+                </li>
+                <li>
+                  Designed and simulated <strong>4G/5G antennas</strong> using <strong>MATLAB</strong> for wireless communication evaluation.
+                </li>
+                <li>
+                  Analysed core antenna performance parameters including <strong>gain, radiation patterns, and efficiency</strong>.
+                </li>
+              </ul>
+              <div class="chip-row">
+                <span>MATLAB</span>
+                <span>4G / 5G</span>
+                <span>Antenna Design</span>
+                <span>Radiation Patterns</span>
+                <span>Analog Circuits</span>
+                <span>Research Skills</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Projects -->
+    <section class="section" id="projects">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">03 &middot; Selected Work</span>
+          <h2>Projects with <span class="serif-accent">3D interactive labs</span>.</h2>
+          <p class="section-sub">
+            Hover cards for tactile 3D tilt, rotate the live radar dome, and test client-side simulations grounded in my real engineering work.
+          </p>
+        </div>
+
+        <div class="projects-stack">
+          <!-- Project 1 -->
+          <article class="project-showcase tilt-subtle reveal">
+            <div class="project-info">
+              <div class="project-kicker">
+                <span class="project-index">01</span>
+                <span class="project-type">Internship Project &middot; Wissen Infotech</span>
+              </div>
+              <h3>Bidirectional Oracle &harr; PostgreSQL Migration Tool</h3>
+              <p>
+                A backend utility engineered to automate SQL syntax conversion and object migration between Oracle and PostgreSQL in both directions&mdash;covering tables, views, functions, and stored procedures.
+              </p>
+              <ul class="compact-list">
+                <li>Translates data types, date expressions, and null-handling idioms across engines.</li>
+                <li>Handles both DDL structures (tables, views) and procedural logic (functions, stored procedures).</li>
+                <li>Designed around repeatable ETL validation and Natural Language Retrieval readiness.</li>
+              </ul>
+              <div class="chip-row">
+                <span>Python</span>
+                <span>SQL</span>
+                <span>Oracle</span>
+                <span>PostgreSQL</span>
+                <span>Data Validation</span>
+              </div>
+              <button type="button" class="text-action" data-open-modal="migration">
+                Read technical breakdown &rarr;
+              </button>
+            </div>
+
+            <div class="project-lab">
+              <div class="lab-head">
+                <span class="lab-title">3D Synced SQL Syntax Converter</span>
+                <button type="button" class="lab-toggle" id="sqlDirectionBtn">
+                  Oracle &rarr; PostgreSQL
+                </button>
+              </div>
+              <div class="lab-tabs" role="tablist" aria-label="Database object type">
+                <button type="button" class="lab-tab is-active" data-sql-obj="table">Table</button>
+                <button type="button" class="lab-tab" data-sql-obj="view">View</button>
+                <button type="button" class="lab-tab" data-sql-obj="function">Function</button>
+                <button type="button" class="lab-tab" data-sql-obj="procedure">Procedure</button>
+              </div>
+              <div class="diff-grid">
+                <div class="diff-pane">
+                  <span class="diff-label" id="sqlSourceLabel">Source &middot; Oracle</span>
+                  <pre class="code-block code-sm" id="sqlSourceCode"></pre>
+                </div>
+                <div class="diff-pane">
+                  <span class="diff-label diff-label-accent" id="sqlTargetLabel">Target &middot; PostgreSQL</span>
+                  <pre class="code-block code-sm" id="sqlTargetCode"></pre>
+                </div>
+              </div>
+              <p class="lab-note">Flipping direction here also reverses the 3D pipeline flow in the hero sculpture.</p>
+            </div>
+          </article>
+
+          <!-- Project 2 with live 3D Radar Dome Canvas -->
+          <article class="project-showcase project-showcase-rev tilt-subtle reveal">
+            <div class="project-info">
+              <div class="project-kicker">
+                <span class="project-index">02</span>
+                <span class="project-type">Embedded AI &amp; Computer Vision</span>
+              </div>
+              <h3>GSM-Based Intruder Alert System Using mmWave Radar</h3>
+              <p>
+                An AI-powered intrusion detection system pairing an HLK-LD2420 mmWave radar sensor, ESP32, camera, and GSM module for reliable indoor and low-light human detection.
+              </p>
+              <ul class="compact-list">
+                <li>Dual-layer pipeline: mmWave radar detects motion first, then YOLO confirms human presence.</li>
+                <li>Uses Python, OpenCV, NumPy, and Ultralytics YOLO to filter animals/objects and cut false alarms.</li>
+                <li>Dispatches automated SMS and call alerts via ESP32, UART, and GSM only after confirmation.</li>
+              </ul>
+              <div class="chip-row">
+                <span>HLK-LD2420</span>
+                <span>ESP32</span>
+                <span>Python</span>
+                <span>OpenCV</span>
+                <span>NumPy</span>
+                <span>Ultralytics YOLO</span>
+                <span>GSM / UART</span>
+              </div>
+              <button type="button" class="text-action" data-open-modal="intruder">
+                Read technical breakdown &rarr;
+              </button>
+            </div>
+
+            <div class="project-lab">
+              <div class="lab-head">
+                <span class="lab-title">3D mmWave Radar Dome Simulator</span>
+                <span class="lab-pill" id="radarStatusPill">Idle</span>
+              </div>
+
+              <div class="radar-canvas-wrap">
+                <canvas id="radarCanvas3D" class="radar-canvas-3d" aria-label="Interactive 3D mmWave radar dome simulation"></canvas>
+              </div>
+
+              <div class="radar-scenario-row" role="group" aria-label="Simulate detection scenario">
+                <button type="button" class="scenario-btn is-active" data-scenario="idle">Idle</button>
+                <button type="button" class="scenario-btn" data-scenario="animal">Pet / Animal</button>
+                <button type="button" class="scenario-btn" data-scenario="human">Human Intruder</button>
+              </div>
+
+              <div class="pipeline-steps" id="radarPipeline">
+                <div class="pipe-step" data-step="radar">
+                  <div class="pipe-num">1</div>
+                  <div>
+                    <strong>mmWave Radar (HLK-LD2420)</strong>
+                    <p id="stepRadarText">Continuous indoor &amp; low-light scan</p>
+                  </div>
+                </div>
+                <div class="pipe-step" data-step="yolo">
+                  <div class="pipe-num">2</div>
+                  <div>
+                    <strong>Vision Filter (OpenCV + YOLO)</strong>
+                    <p id="stepYoloText">Standby &mdash; awaiting motion trigger</p>
+                  </div>
+                </div>
+                <div class="pipe-step" data-step="gsm">
+                  <div class="pipe-num">3</div>
+                  <div>
+                    <strong>ESP32 &rarr; UART &rarr; GSM Alert</strong>
+                    <p id="stepGsmText">No alert dispatched</p>
+                  </div>
+                </div>
+              </div>
+              <p class="lab-note" id="radarOutcomeNote">Select a scenario above to watch the 3D radar dome react and trace dual-layer filtering.</p>
+            </div>
+          </article>
+
+          <!-- Project 3 with 3D Isometric Board Mockup -->
+          <article class="project-showcase tilt-subtle reveal">
+            <div class="project-info">
+              <div class="project-kicker">
+                <span class="project-index">03</span>
+                <span class="project-type">Embedded Systems &amp; Sensor Firmware</span>
+              </div>
+              <h3>Wood Moisture Monitoring System</h3>
+              <p>
+                A low-cost, portable monitoring unit built on Arduino UNO with resistive moisture probes, a voltage-divider circuit, and a DHT11 sensor for real-time wood condition assessment.
+              </p>
+              <ul class="compact-list">
+                <li>Calibration-based algorithm converts measured resistance into estimated moisture percentage.</li>
+                <li>Classifies wood state as <strong>Dry</strong>, <strong>Moderate</strong>, or <strong>Wet</strong> with threshold warnings and probe fault detection.</li>
+                <li>Embedded C firmware logs moisture, temperature, humidity, and classification to the Serial Monitor.</li>
+              </ul>
+              <div class="chip-row">
+                <span>Arduino UNO</span>
+                <span>Embedded C</span>
+                <span>DHT11 Sensor</span>
+                <span>Voltage Divider</span>
+                <span>Arduino IDE</span>
+              </div>
+              <button type="button" class="text-action" data-open-modal="moisture">
+                Read technical breakdown &rarr;
+              </button>
+            </div>
+
+            <div class="project-lab">
+              <div class="lab-head">
+                <span class="lab-title">3D Calibration Board &amp; Threshold Sim</span>
+                <span class="lab-pill pill-success" id="moistureStatePill">Moderate</span>
+              </div>
+
+              <!-- 3D Perspective Board Twin -->
+              <div class="board-scene">
+                <div class="board-3d" id="board3d">
+                  <div class="board-top">
+                    <span class="board-chip">ATMEGA328P</span>
+                    <span class="board-led" id="boardLed" aria-hidden="true"></span>
+                  </div>
+                  <div class="board-readings">
+                    <div>
+                      <span class="b-lbl">MOISTURE</span>
+                      <strong id="boardMoistVal">15%</strong>
+                    </div>
+                    <div>
+                      <span class="b-lbl">DHT11</span>
+                      <strong id="boardTempVal">26.5&deg;C</strong>
+                    </div>
+                  </div>
+                  <div class="board-bar">
+                    <div class="board-bar-fill" id="boardBarFill"></div>
+                  </div>
+                  <div class="board-probes" aria-hidden="true">
+                    <span></span><span></span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="moisture-meter">
+                <div class="meter-row">
+                  <label for="moistureSlider">Simulated Moisture Level</label>
+                  <strong class="mono-val" id="moistureValueLabel">15%</strong>
+                </div>
+                <input type="range" id="moistureSlider" min="0" max="40" value="15" step="1" />
+                <div class="meter-scale" aria-hidden="true">
+                  <span>0% (Fault)</span>
+                  <span>Dry &lt;12%</span>
+                  <span>Moderate</span>
+                  <span>Wet &gt;20%</span>
+                  <span>40%</span>
+                </div>
+              </div>
+
+              <div class="serial-box" aria-live="polite">
+                <div class="serial-head">Arduino Serial Monitor &middot; 9600 baud (Simulated)</div>
+                <pre id="serialOutput"></pre>
+              </div>
+              <label class="fault-toggle">
+                <input type="checkbox" id="probeFaultCheck" />
+                <span>Simulate disconnected / faulty probe</span>
+              </label>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Skills -->
+    <section class="section section-alt" id="skills">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">04 &middot; Technical Toolkit</span>
+          <h2>Skills across <span class="serif-accent">data, software</span>, and electronics.</h2>
+        </div>
+
+        <div class="filter-bar reveal" role="group" aria-label="Filter skills by category">
+          <button type="button" class="filter-btn is-active" data-skill-filter="all">All Skills</button>
+          <button type="button" class="filter-btn" data-skill-filter="data">Data &amp; Backend</button>
+          <button type="button" class="filter-btn" data-skill-filter="embedded">Embedded &amp; AI</button>
+          <button type="button" class="filter-btn" data-skill-filter="tools">RF &amp; Engineering Tools</button>
+        </div>
+
+        <div class="skills-grid">
+          <article class="skill-card tilt-card reveal" data-skill-cat="data">
+            <div class="card-glare" aria-hidden="true"></div>
+            <h3>Programming Languages</h3>
+            <p>Core scripting, querying, and microcontroller firmware.</p>
+            <div class="skill-tags">
+              <span>Python</span>
+              <span>SQL</span>
+              <span>Embedded C</span>
+            </div>
+          </article>
+
+          <article class="skill-card tilt-card reveal" data-skill-cat="data">
+            <div class="card-glare" aria-hidden="true"></div>
+            <h3>Databases</h3>
+            <p>Relational schema design, querying, and cross-engine migration.</p>
+            <div class="skill-tags">
+              <span>Oracle</span>
+              <span>PostgreSQL</span>
+              <span>MySQL</span>
+              <span>Azure SQL</span>
+            </div>
+          </article>
+
+          <article class="skill-card tilt-card reveal" data-skill-cat="data">
+            <div class="card-glare" aria-hidden="true"></div>
+            <h3>Data Engineering &amp; AI</h3>
+            <p>Enterprise pipelines, validation checks, and NL querying.</p>
+            <div class="skill-tags">
+              <span>Database Migration</span>
+              <span>SQL Syntax Conversion</span>
+              <span>ETL Concepts</span>
+              <span>Data Validation</span>
+              <span>Data Retrieval</span>
+              <span>Microsoft Copilot Studio</span>
+              <span>Excel</span>
+            </div>
+          </article>
+
+          <article class="skill-card tilt-card reveal" data-skill-cat="embedded">
+            <div class="card-glare" aria-hidden="true"></div>
+            <h3>Vision &amp; Embedded Systems</h3>
+            <p>Dual-layer sensing, microcontroller comms, and edge alerts.</p>
+            <div class="skill-tags">
+              <span>ESP32</span>
+              <span>Arduino UNO</span>
+              <span>HLK-LD2420 mmWave</span>
+              <span>OpenCV</span>
+              <span>NumPy</span>
+              <span>Ultralytics YOLO</span>
+              <span>GSM &amp; UART</span>
+              <span>DHT11</span>
+            </div>
+          </article>
+
+          <article class="skill-card tilt-card reveal" data-skill-cat="tools">
+            <div class="card-glare" aria-hidden="true"></div>
+            <h3>Engineering Tools &amp; Software</h3>
+            <p>Simulation, circuit capture, drafting, and firmware IDEs.</p>
+            <div class="skill-tags">
+              <span>MATLAB</span>
+              <span>Multisim</span>
+              <span>AutoCAD</span>
+              <span>Arduino IDE</span>
+            </div>
+          </article>
+
+          <article class="skill-card tilt-card reveal" data-skill-cat="tools">
+            <div class="card-glare" aria-hidden="true"></div>
+            <h3>RF &amp; Core Electronics</h3>
+            <p>Wireless systems fundamentals explored at DRDL and Anurag.</p>
+            <div class="skill-tags">
+              <span>4G / 5G Systems</span>
+              <span>Antenna Simulation</span>
+              <span>Analog Circuits</span>
+              <span>Research Skills</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Education & Certifications -->
+    <section class="section" id="credentials">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">05 &middot; Credentials</span>
+          <h2>Education &amp; <span class="serif-accent">certifications</span>.</h2>
+        </div>
+
+        <div class="credentials-grid">
+          <div class="cred-col reveal">
+            <h3 class="col-heading">Education</h3>
+
+            <article class="cred-card tilt-card">
+              <div class="card-glare" aria-hidden="true"></div>
+              <div class="cred-top">
+                <span class="cred-date">Aug 2022 &ndash; Jun 2026</span>
+                <span class="cred-score">GPA 7.09 / 10</span>
+              </div>
+              <h4>Anurag University</h4>
+              <p class="cred-role">Bachelor of Technology (B.Tech) &mdash; Electronics and Communication Engineering</p>
+              <p class="cred-note">Hyderabad, Telangana &middot; LinkedIn graduation timeline listed as Aug 2026; Resume states June 2026.</p>
+            </article>
+
+            <article class="cred-card tilt-card">
+              <div class="card-glare" aria-hidden="true"></div>
+              <div class="cred-top">
+                <span class="cred-date">Apr 2017 &ndash; Feb 2020</span>
+                <span class="cred-score">CBSE</span>
+              </div>
+              <h4>Global Indian International School</h4>
+              <p class="cred-role">Secondary Education</p>
+            </article>
+          </div>
+
+          <div class="cred-col reveal">
+            <h3 class="col-heading">Certifications</h3>
+
+            <article class="cred-card cert-item tilt-card">
+              <div class="card-glare" aria-hidden="true"></div>
+              <span class="cert-issuer">Wipro</span>
+              <h4>Online Digital Skills Readiness Program</h4>
+              <p class="cred-note">Completed foundational digital and workplace engineering readiness coursework.</p>
+            </article>
+
+            <article class="cred-card cert-item tilt-card">
+              <div class="card-glare" aria-hidden="true"></div>
+              <span class="cert-issuer">QNX &middot; A Division of BlackBerry</span>
+              <h4>Realtime Programming for the QNX Operating Systems</h4>
+              <p class="cred-note">Focused on real-time operating system concepts and embedded systems programming.</p>
+            </article>
+
+            <article class="cred-card cert-item tilt-card">
+              <div class="card-glare" aria-hidden="true"></div>
+              <span class="cert-issuer">Cisco Networking Academy</span>
+              <h4>IoT Fundamentals</h4>
+              <p class="cred-note">Online training covering connected devices, sensor workflows, and IoT architecture.</p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section class="section section-contact" id="contact">
+      <div class="container">
+        <div class="contact-card tilt-subtle reveal">
+          <div class="contact-copy">
+            <span class="eyebrow">06 &middot; Contact</span>
+            <h2>Let&rsquo;s build something <span class="serif-accent">dependable</span>.</h2>
+            <p>
+              I am actively looking for entry-level opportunities in <strong>Software Development</strong> and <strong>Data Engineering</strong> across India (On-site or Hybrid). Reach out directly via email or phone.
+            </p>
+
+            <div class="contact-direct">
+              <div class="contact-row">
+                <span class="contact-label">Email</span>
+                <div class="contact-val-wrap">
+                  <a href="mailto:tpurnachander07@gmail.com">tpurnachander07@gmail.com</a>
+                  <button type="button" class="mini-copy" data-copy="tpurnachander07@gmail.com">Copy</button>
+                </div>
+              </div>
+              <div class="contact-row">
+                <span class="contact-label">Phone</span>
+                <div class="contact-val-wrap">
+                  <a href="tel:+919705577106">+91 9705577106</a>
+                  <button type="button" class="mini-copy" data-copy="+91 9705577106">Copy</button>
+                </div>
+              </div>
+              <div class="contact-row">
+                <span class="contact-label">Location</span>
+                <span class="contact-plain">Hyderabad, Telangana, India</span>
+              </div>
+              <div class="contact-row">
+                <span class="contact-label">LinkedIn</span>
+                <span class="contact-plain">T Purna Chander Rao (134 connections &middot; Open to work)</span>
+              </div>
+            </div>
+
+            <div class="contact-actions">
+              <a href="mailto:tpurnachander07@gmail.com?subject=Opportunity%20for%20T%20Purna%20Chander%20Rao" class="btn btn-primary">
+                Send Email
+              </a>
+              <button type="button" class="btn btn-secondary" id="printPortfolioBtn">
+                Print / Save PDF
+              </button>
+            </div>
+          </div>
+
+          <form class="contact-form" id="mailtoForm">
+            <h3>Quick Message Draft</h3>
+            <p class="form-hint">Prepares a pre-filled email in your default mail client (no data is sent to a server).</p>
+            <div class="field">
+              <label for="senderName">Your Name</label>
+              <input type="text" id="senderName" name="senderName" placeholder="Recruiter / Hiring Manager" required />
+            </div>
+            <div class="field">
+              <label for="senderRole">Subject / Role</label>
+              <input type="text" id="senderRole" name="senderRole" placeholder="Data Engineer / Software Developer" required />
+            </div>
+            <div class="field">
+              <label for="senderMsg">Message</label>
+              <textarea id="senderMsg" name="senderMsg" rows="4" placeholder="Hi Purna, I saw your 3D portfolio and would like to discuss..." required></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary full-width">Open in Mail App</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>&copy; 2026 T Purna Chander Rao &middot; Interactive 3D Edition (local preview).</p>
+      <a href="#top" class="back-top">Back to top &uarr;</a>
+    </div>
+  </footer>
+
+  <!-- Project Technical Modal -->
+  <div class="modal-backdrop" id="projectModal" hidden>
+    <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-head">
+        <div>
+          <span class="eyebrow" id="modalEyebrow">Project Details</span>
+          <h3 id="modalTitle">Project Title</h3>
+        </div>
+        <button type="button" class="icon-btn" id="closeModalBtn" aria-label="Close modal">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <path d="M18 6 6 18M6 6l12 12"></path>
+          </svg>
+        </button>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="scene3d.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
